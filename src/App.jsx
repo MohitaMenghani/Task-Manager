@@ -1,5 +1,5 @@
 import TaskForm from "./components/TaskForm";
-
+import TaskList from "./components/TaskList";
 
 function App() {
   return (
@@ -9,8 +9,7 @@ function App() {
 
       <TaskForm />
 
-      <h2>My Tasks</h2>
-      <p>No tasks yet. Start by adding one!</p>
+      <TaskList />
     </div>
   );
 }
