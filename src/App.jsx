@@ -8,11 +8,13 @@ function App() {
       id: 1,
       title: "Learn React",
       description: "Understand components and JSX",
+      completed: false,
     },
     {
       id: 2,
       title: "Practise Japanese",
       description: "Study N4 grammar",
+      completed: false,
     },
   ]);
   const addTask = (newTask) => {
@@ -24,6 +26,20 @@ function App() {
   const deleteTask = (id) => {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
   };
+
+  const toggleTask = (id) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) => {
+        if (task.id === id) {
+          return {
+            ...task,
+            completed: !task.completed,
+          };
+        }
+        return task;
+      }),
+    );
+  };
   return (
     <div>
       <h1>TaskFlow</h1>
@@ -31,7 +47,7 @@ function App() {
 
       <TaskForm addTask={addTask} />
 
-      <TaskList tasks={tasks} deleteTask={deleteTask} />
+      <TaskList tasks={tasks} deleteTask={deleteTask} toggleTask={toggleTask} />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-function TaskList({ tasks, deleteTask }) {
+function TaskList({ tasks, deleteTask, toggleTask }) {
   return (
     <div>
       <h2>My Tasks</h2>
@@ -9,6 +9,9 @@ function TaskList({ tasks, deleteTask }) {
           <p>{task.description}</p>
 
           <button onClick={() => deleteTask(task.id)}>Delete</button>
+          <button onClick={() => toggleTask(task.id)}>
+            {task.completed ? "Mark Pending" : "Mark Completed"}
+          </button>
         </div>
       ))}
     </div>
