@@ -15,15 +15,23 @@ function App() {
       description: "Study N4 grammar",
     },
   ]);
-
+  const addTask = (newTask) => {
+    setTasks((currentTasks) => [
+      ...currentTasks, // It should preserve all existing tasks.. It should add the new task at the end.
+      newTask,
+    ]);
+  };
+  const deleteTask = (id) => {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
+  };
   return (
     <div>
       <h1>TaskFlow</h1>
       <p>Your personal task manager</p>
 
-      <TaskForm />
+      <TaskForm addTask={addTask} />
 
-      <TaskList tasks={tasks} />
+      <TaskList tasks={tasks} deleteTask={deleteTask} />
     </div>
   );
 }
