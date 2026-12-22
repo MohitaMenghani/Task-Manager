@@ -5,9 +5,15 @@ function TaskList({ tasks, deleteTask, toggleTask }) {
 
       {tasks.map((task) => (
         <div key={task.id}>
-          <h3>{task.title}</h3>
+          <h3
+            style={{
+              textDecoration: task.completed ? "line-through" : "none",
+            }}
+          >
+            {task.title}
+          </h3>
           <p>{task.description}</p>
-
+          <p>{task.completed ? "Completed" : "Pending"}</p>
           <button onClick={() => deleteTask(task.id)}>Delete</button>
           <button onClick={() => toggleTask(task.id)}>
             {task.completed ? "Mark Pending" : "Mark Completed"}
