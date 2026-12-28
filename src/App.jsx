@@ -3,6 +3,7 @@ import TaskList from "./components/TaskList";
 import { useState, useEffect } from "react";
 
 function App() {
+  const [filter, setFilter] = useState("all");
   // 1. Load saved tasks when the app starts
   const [tasks, setTasks] = useState(() => {
     const savedTasks = localStorage.getItem("tasks");
@@ -34,6 +35,16 @@ function App() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }, [tasks]);
 
+    const filteredTasks = tasks.filter((task) => {
+      if (filter === "all") {
+        return true;
+      } else if (filter === "completed") {
+        return task.completed;
+      } else if (filter === "pending") {
+        return !task.completed;
+      }
+    });
+  
   // Optional: Function to wipe all saved tasks completely
   const clearAllTasks = () => {
     localStorage.removeItem("tasks");
@@ -61,7 +72,13 @@ function App() {
       <h1>TaskFlow</h1>
       <p>Your personal task manager</p>
       <TaskForm addTask={addTask} />
-      <TaskList tasks={tasks} deleteTask={deleteTask} toggleTask={toggleTask} />
+      <TaskList
+        tasks={filteredTasks}
+        deleteTask={deleteTask}
+        toggleTask={toggleTask}
+        filter={filter}
+        setFilter={setFilter}
+      />
     </div>
   );
 }

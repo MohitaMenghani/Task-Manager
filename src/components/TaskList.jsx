@@ -1,6 +1,9 @@
-function TaskList({ tasks, deleteTask, toggleTask }) {
+function TaskList({ tasks, deleteTask, toggleTask, filter, setFilter }) {
   return (
     <div>
+      <button onClick={() => setFilter("all")}>All</button>
+      <button onClick={() => setFilter("pending")}>Pending</button>
+      <button onClick={() => setFilter("completed")}>Completed</button>
       <h2>My Tasks</h2>
 
       {tasks.map((task) => (
