@@ -35,21 +35,25 @@ function App() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }, [tasks]);
 
-    const filteredTasks = tasks.filter((task) => {
-      if (filter === "all") {
-        return true;
-      } else if (filter === "completed") {
-        return task.completed;
-      } else if (filter === "pending") {
-        return !task.completed;
-      }
-    });
-  
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === "all") {
+      return true;
+    } else if (filter === "completed") {
+      return task.completed;
+    } else if (filter === "pending") {
+      return !task.completed;
+    }
+  });
+
+  const completedCount = tasks.filter((task) => task.completed).length;
+
+  const pendingCount = tasks.filter((task) => !task.completed).length;
+
   // Optional: Function to wipe all saved tasks completely
-  const clearAllTasks = () => {
-    localStorage.removeItem("tasks");
-    setTasks([]);
-  };
+  // const clearAllTasks = () => {
+  //   localStorage.removeItem("tasks");
+  //   setTasks([]);
+  // };
 
   const addTask = (newTask) => {
     setTasks((currentTasks) => [...currentTasks, newTask]);
@@ -71,6 +75,9 @@ function App() {
     <div>
       <h1>TaskFlow</h1>
       <p>Your personal task manager</p>
+      <p>Total Tasks {tasks.length}</p>
+      <p>Completed {completedCount}</p>
+      <p>Pending {pendingCount}</p>
       <TaskForm addTask={addTask} />
       <TaskList
         tasks={filteredTasks}
